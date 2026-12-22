@@ -1,33 +1,10 @@
+import { useEffect } from "react";
 import Navbar from "./components/Navbar";
 import ProjectCard from "./components/ProjectCard";
 import SectionLabel from "./components/SectionLabel";
 import { projects } from "./data/projects";
 import { Analytics } from "@vercel/analytics/react";
 import { SpeedInsights } from "@vercel/speed-insights/react";
-import { useEffect } from "react";
-
-useEffect(() => {
-  const observer = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("is-visible");
-          observer.unobserve(entry.target);
-        }
-      });
-    },
-    {
-      threshold: 0.15,
-      rootMargin: "0px 0px -40px 0px",
-    },
-  );
-
-  document
-    .querySelectorAll(".reveal, .expertise-row")
-    .forEach((element) => observer.observe(element));
-
-  return () => observer.disconnect();
-}, []);
 
 const expertise = [
   {
@@ -68,6 +45,31 @@ const expertise = [
 ];
 
 export default function App() {
+  useEffect(() => {
+    const elements = document.querySelectorAll(
+      ".reveal, .expertise-row, .section-heading, .projects-note, .project-card",
+    );
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      {
+        threshold: 0.12,
+        rootMargin: "0px 0px -40px 0px",
+      },
+    );
+
+    elements.forEach((element) => observer.observe(element));
+
+    return () => observer.disconnect();
+  }, []);
+
   return (
     <>
       <Analytics />
@@ -262,6 +264,7 @@ export default function App() {
                 something <span>useful.</span>
               </h2>
             </div>
+
             <div className="contact-side reveal reveal-delay-1">
               <p>
                 Have an idea, a challenge or an opportunity? I'm always
