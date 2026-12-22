@@ -4,6 +4,30 @@ import SectionLabel from "./components/SectionLabel";
 import { projects } from "./data/projects";
 import { Analytics } from "@vercel/analytics/react";
 import { SpeedInsights } from "@vercel/speed-insights/react";
+import { useEffect } from "react";
+
+useEffect(() => {
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    },
+    {
+      threshold: 0.15,
+      rootMargin: "0px 0px -40px 0px",
+    },
+  );
+
+  document
+    .querySelectorAll(".reveal, .expertise-row")
+    .forEach((element) => observer.observe(element));
+
+  return () => observer.disconnect();
+}, []);
 
 const expertise = [
   {
@@ -128,7 +152,7 @@ export default function App() {
         {/* ABOUT */}
         <section className="about-section section" id="about">
           <div className="shell about-layout">
-            <div className="about-heading">
+            <div className="about-heading reveal">
               <SectionLabel number="02">A LITTLE ABOUT ME</SectionLabel>
 
               <h2>
@@ -138,7 +162,7 @@ export default function App() {
               </h2>
             </div>
 
-            <div className="about-copy">
+            <div className="about-copy reveal reveal-delay-1">
               <p className="about-lead">
                 I'm a frontend developer with over five years of professional
                 experience building, maintaining and optimising websites, with a
@@ -231,13 +255,14 @@ export default function App() {
           <SectionLabel number="04">HAVE A PROJECT IN MIND?</SectionLabel>
 
           <div className="contact-content">
-            <h2>
-              Let’s make
-              <br />
-              something <span>useful.</span>
-            </h2>
-
-            <div className="contact-side">
+            <div className="contact-heading reveal">
+              <h2>
+                Let’s make
+                <br />
+                something <span>useful.</span>
+              </h2>
+            </div>
+            <div className="contact-side reveal reveal-delay-1">
               <p>
                 Have an idea, a challenge or an opportunity? I'm always
                 interested in discussing meaningful projects and collaborations.
@@ -255,7 +280,7 @@ export default function App() {
       </main>
 
       {/* FOOTER */}
-      <footer className="site-footer shell">
+      <footer className="site-footer shell reveal">
         <div className="footer-brand">
           <a className="wordmark" href="#top">
             MUNEEB<span>.</span>

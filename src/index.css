@@ -766,3 +766,185 @@ h1 span,
     animation-iteration-count: 1 !important;
   }
 }
+/* Subtle entrance animations */
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+    filter: blur(5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    filter: blur(4px);
+  }
+  to {
+    opacity: 1;
+    filter: blur(0);
+  }
+}
+
+.hero-topline {
+  animation: fade-in 0.8s ease both;
+}
+
+.hero-content {
+  animation: fade-up 1s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation-delay: 0.12s;
+}
+
+.hero-foot {
+  animation: fade-in 1s ease both;
+  animation-delay: 0.45s;
+}
+
+.section-heading {
+  animation: fade-up 0.8s ease both;
+}
+
+/* Project card hover */
+.project-card {
+  transition:
+    transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1),
+    border-color 0.35s ease,
+    background 0.35s ease,
+    box-shadow 0.35s ease;
+}
+
+.project-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.16);
+}
+
+/* Subtle text transitions */
+.project-info h3,
+.contact-content h2,
+.about-heading h2 {
+  transition:
+    color 0.3s ease,
+    filter 0.3s ease;
+}
+
+.project-card:hover .project-info h3 {
+  filter: blur(0);
+}
+
+/* Button interaction */
+.button {
+  transition:
+    transform 0.3s ease,
+    background 0.3s ease,
+    border-color 0.3s ease,
+    color 0.3s ease;
+}
+
+.button:hover {
+  transform: translateY(-2px);
+}
+
+/* Link arrow interaction */
+.project-visit-arrow {
+  transition:
+    transform 0.3s cubic-bezier(0.2, 0.7, 0.2, 1),
+    border-color 0.3s ease,
+    background 0.3s ease;
+}
+
+.project-visit-link:hover .project-visit-arrow {
+  transform: translate(3px, -3px);
+  border-color: var(--teal);
+}
+
+/* Navigation hover */
+.nav-links a {
+  transition: color 0.25s ease;
+}
+
+/* Contact link */
+.contact-email {
+  transition:
+    color 0.25s ease,
+    gap 0.25s ease;
+}
+
+.contact-email:hover {
+  gap: 24px;
+}
+/* Scroll reveal */
+.reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  filter: blur(5px);
+  transition:
+    opacity 0.8s ease,
+    transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1),
+    filter 0.8s ease;
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+  filter: blur(0);
+}
+
+/* Staggered children */
+.reveal-delay-1 {
+  transition-delay: 0.12s;
+}
+.reveal-delay-2 {
+  transition-delay: 0.24s;
+}
+.reveal-delay-3 {
+  transition-delay: 0.36s;
+}
+
+/* Expertise rows */
+.expertise-row {
+  opacity: 0;
+  transform: translateY(12px);
+  filter: blur(3px);
+  transition:
+    opacity 0.65s ease,
+    transform 0.65s ease,
+    filter 0.65s ease,
+    border-color 0.25s ease;
+}
+
+.expertise-row.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+  filter: blur(0);
+}
+
+/* Contact section */
+.contact-content .contact-side {
+  transition-delay: 0.18s;
+}
+
+/* Footer */
+.site-footer {
+  transition: opacity 0.8s ease;
+}
+
+.site-footer.reveal {
+  transform: translateY(10px);
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .reveal,
+  .expertise-row,
+  .site-footer {
+    opacity: 1;
+    transform: none;
+    filter: none;
+    transition: none;
+  }
+}
