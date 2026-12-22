@@ -1,28 +1,47 @@
-import type { Project } from '../data/projects'
+import type { Project } from "../data/projects";
 
-type ProjectCardProps = { project: Project; featured?: boolean }
+type ProjectCardProps = {
+  project: Project;
+  featured?: boolean;
+};
 
-export default function ProjectCard({ project, featured = false }: ProjectCardProps) {
+export default function ProjectCard({
+  project,
+  featured = false,
+}: ProjectCardProps) {
   return (
-    <article className={`project-card ${featured ? 'project-card-featured' : ''}`}>
-      <a className={`project-image project-image-${project.tone}`} href={project.url} target="_blank" rel="noreferrer" aria-label={`Visit ${project.name}`}>
-        {project.image && <img src={project.image} alt={`${project.name} project preview`} loading="lazy" />}
-        <span className="project-image-index">PROJECT / {project.number}</span>
-        <span className="project-image-link">View live ↗</span>
-      </a>
+    <article
+      className={`project-card ${featured ? "project-card-featured" : ""}`}
+    >
+      <div className="project-card-top">
+        <span className="project-number">PROJECT / {project.number}</span>
+        <span className="eyebrow">{project.category}</span>
+      </div>
+
       <div className="project-info">
-        <div>
-          <p className="eyebrow">{project.category}</p>
-          <h3>{project.name}</h3>
-          <p className="project-description">{project.description}</p>
-        </div>
+        <h3>{project.name}</h3>
+
+        <p className="project-description">{project.description}</p>
+
         <div className="project-meta">
           <div className="tag-list">
-            {project.stack.map((item) => <span key={item}>{item}</span>)}
+            {project.stack.map((item) => (
+              <span key={item}>{item}</span>
+            ))}
           </div>
-          <a className="text-link" href={project.url} target="_blank" rel="noreferrer">Visit project <span>↗</span></a>
         </div>
       </div>
+
+      <a
+        className="project-visit-link"
+        href={project.url}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label={`Visit ${project.name} live website`}
+      >
+        <span>Explore live project</span>
+        <span className="project-visit-arrow">↗</span>
+      </a>
     </article>
-  )
+  );
 }
