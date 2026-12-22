@@ -2,6 +2,8 @@ import Navbar from "./components/Navbar";
 import ProjectCard from "./components/ProjectCard";
 import SectionLabel from "./components/SectionLabel";
 import { projects } from "./data/projects";
+import { Analytics } from "@vercel/analytics/react";
+import { SpeedInsights } from "@vercel/speed-insights/react";
 
 const expertise = [
   {
@@ -44,6 +46,8 @@ const expertise = [
 export default function App() {
   return (
     <>
+      <Analytics />
+      <SpeedInsights />
       <Navbar />
 
       <main id="top">

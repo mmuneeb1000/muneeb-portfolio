@@ -1,40 +1,47 @@
-# Muneeb Portfolio Starter
+# Muneeb | Frontend Developer
 
-A dark, minimal portfolio starter built with React, TypeScript, Vite and Tailwind CSS v4. The visual styling uses custom CSS for precise control; Tailwind is configured and ready for utility classes. The interface deliberately avoids decorative iconography and generic AI-style visuals.
+Personal portfolio showcasing selected web development projects, technical skills, and experience.
 
-## Requirements
+**Live Portfolio:** [View Website](https://your-vercel-domain.vercel.app)
 
-- Node.js 20.19+ or 22.12+
-- npm
+## Tech Stack
 
-## Run locally
+- React
+- TypeScript
+- Vite
+- Tailwind CSS
+- Framer Motion
+- Lucide React
+
+## Getting Started
+
+Clone the repository:
+
+```bash
+git clone https://github.com/mmuneeb1000/REPOSITORY-NAME.git
+cd REPOSITORY-NAME
+```
+
+Install dependencies:
 
 ```bash
 npm install
+```
+
+Start the development server:
+
+```bash
 npm run dev
 ```
 
-## Production build
+Build for production:
 
 ```bash
 npm run build
-npm run preview
 ```
 
-## Before publishing
+## Connect
 
-1. Update `hello@yourdomain.com` in `src/App.tsx` and `src/components/Navbar.tsx`.
-2. Review project descriptions, stack labels, URLs and images in `src/data/projects.ts`.
-3. Replace the sample project preview images with real screenshots of your work. These sample images are temporary remote Unsplash images.
-4. Verify the availability label and professional positioning.
-5. Update the page title and description in `index.html`.
-
-## Deploy to Vercel
-
-Push the project to GitHub, import the repository in Vercel, and use the default Vite settings:
-
-- Build command: `npm run build`
-- Output directory: `dist`
-- Install command: `npm install`
-
-No environment variables are required for this starter.
+- [GitHub](https://github.com/mmuneeb1000)
+- [LinkedIn](https://www.linkedin.com/in/m-muneeb-a9984633b/)
+- Email: webdevstorepk@gmail.com
